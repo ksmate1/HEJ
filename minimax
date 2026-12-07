@@ -1,0 +1,435 @@
+import chess
+
+pieces = {
+    chess.PAWN: 1.4,
+    chess.KNIGHT: 3.5,
+    chess.BISHOP: 3.7,
+    chess.ROOK: 5.1,
+    chess.QUEEN: 9.7,
+    chess.KING: 10
+}
+
+opening = {
+    chess.PAWN: [
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0.2, 0.2, 0.4, 0, 0, 0.3, 0.3, 0.3],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 2, 2, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+    ],
+    chess.KNIGHT: [
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 1, 0, 0, 0],
+        [0, 0, 1.5, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+    ],
+    chess.BISHOP: [
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 1, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+    ],
+    chess.ROOK: [
+        [0, 0, 0, 0, 0, 0.6, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+    ],
+    chess.QUEEN: [
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+    ],
+    chess.KING: [
+        [0, 0, 0, 0, 0, 0, 0.6, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+    ],
+}
+
+
+piece_positions_really_bad = {
+    chess.PAWN: [
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 1, 1, 1, 1, 0, 0],
+        [0, 0, 1, 2, 2, 1, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+    ],
+    chess.KNIGHT: [
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0.3, 0, 0, 0.3, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+    ],
+    chess.BISHOP: [
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+    ],
+    chess.ROOK: [
+        [0, 0, 0, 0, 0, 0.1, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+    ],
+    chess.QUEEN: [
+        [0, 0, 0, 0, 1, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+    ],
+    chess.KING: [
+        [0.2, 0.4, 0, 0, 0, 0, 0.4, 0.2],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, -0.1, -0.1, -0.1, -0.1, 0, 0],
+        [0, 0, -0.1, -0.2, -0.2, -0.1, 0, 0],
+        [0, 0, -0.1, -0.2, -0.2, -0.1, 0, 0],
+        [0, 0, -0.1, -0.1, -0.1, -0.1, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+    ],
+}
+
+piece_positions_mid = {
+    chess.PAWN: [
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 1, 1, 1, 1, 0, 0],
+        [0, 0, 1, 2, 2, 1, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+    ],
+    chess.KNIGHT: [
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0.7, 0, 0, 0.7, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+    ],
+    chess.BISHOP: [
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0.5, 0, 0, 0, 0, 0.5, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+    ],
+    chess.ROOK: [
+        [0, 0, 0, 0, 0, 0.1, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+    ],
+    chess.QUEEN: [
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+    ],
+    chess.KING: [
+        [0.2, 0.4, 0, 0, 0, 0, 0.4, 0.2],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, -0.1, -0.1, -0.1, -0.1, 0, 0],
+        [0, 0, -0.1, -0.2, -0.2, -0.1, 0, 0],
+        [0, 0, -0.1, -0.2, -0.2, -0.1, 0, 0],
+        [0, 0, -0.1, -0.1, -0.1, -0.1, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+    ],
+}
+
+piece_positions = {
+    chess.PAWN: [
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 1, 1, 1, 1, 0, 0],
+        [0, 0, 1, 2, 2, 1, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+    ],
+    chess.KNIGHT: [
+        [-0.5, 0, 0, 0, 0, 0, 0, -0.5],
+        [-0.5, 0, 0, 0.2, 0.2, 0, 0, -0.5],
+        [-0.5, 0, 0.4, 0, 0, 0.4, 0, -0.5],
+        [-0.5, 0, 0, 0, 0, 0, 0, -0.5],
+        [-0.5, 0, 0, 0, 0, 0, 0, -0.5],
+        [-0.5, 0, 0, 0, 0, 0, 0, -0.5],
+        [-0.5, 0, 0, 0, 0, 0, 0, -0.5],
+        [-0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5],
+    ],
+    chess.BISHOP: [
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0.8, 0, 0, 0, 0, 0.8, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+    ],
+    chess.ROOK: [
+        [0.1, 0.1, 0.1, 0.1, 0.1, 0.7, 0.1, 0.1],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05],
+    ],
+    chess.QUEEN: [
+        [0, 0, 0, 1, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+    ],
+    chess.KING: [
+        [0.2, 0.4, 0, 0, 0, 0, 0.8, 0.2],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, -0.1, -0.1, -0.1, -0.1, 0, 0],
+        [0, 0, -0.1, -0.2, -0.2, -0.1, 0, 0],
+        [0, 0, -0.1, -0.2, -0.2, -0.1, 0, 0],
+        [0, 0, -0.1, -0.1, -0.1, -0.1, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+    ],
+}
+
+
+
+def evaluate(board, bot_level):
+    white_points = 0
+    black_points = 0
+    if bot_level == 1:
+        for piece_type in list(pieces.keys()):
+            for piece in board.pieces(piece_type, color=chess.WHITE):
+                white_points += pieces[piece_type]
+            for piece in board.pieces(piece_type, color=chess.BLACK):
+                black_points += pieces[piece_type]
+    if bot_level == 2:
+        for piece_type in list(pieces.keys()):
+            for piece in board.pieces(piece_type, color=chess.WHITE):
+                white_points += pieces[piece_type] * (piece_positions_really_bad[piece_type][chess.square_rank(piece)][chess.square_file(piece)] / 3 + 1)
+            for piece in board.pieces(piece_type, color=chess.BLACK):
+                black_points += pieces[piece_type] * (piece_positions_really_bad[piece_type][7-chess.square_rank(piece)][chess.square_file(piece)] / 3 + 1)
+    if bot_level == 3:
+        if len(board.piece_map()) < 7:
+            for piece_type in list(pieces.keys()):
+                for piece in board.pieces(piece_type, color=chess.WHITE):
+                    white_points += pieces[piece_type]
+                for piece in board.pieces(piece_type, color=chess.BLACK):
+                    black_points += pieces[piece_type]
+        else:
+            for piece_type in list(pieces.keys()):
+                for piece in board.pieces(piece_type, color=chess.WHITE):
+                    white_points += pieces[piece_type] * (piece_positions_mid[piece_type][chess.square_rank(piece)][chess.square_file(piece)] / 1.5 + 1)
+                for piece in board.pieces(piece_type, color=chess.BLACK):
+                    black_points += pieces[piece_type] * (piece_positions_mid[piece_type][7-chess.square_rank(piece)][chess.square_file(piece)] / 1.5 + 1)
+
+        if board.has_kingside_castling_rights(chess.WHITE):
+            white_points += 1.5
+        if board.has_kingside_castling_rights(chess.BLACK):
+            black_points += 1.5
+    if bot_level == 4:
+        if len(board.piece_map()) < 7:
+            for piece_type in list(pieces.keys()):
+                for piece in board.pieces(piece_type, color=chess.WHITE):
+                    white_points += pieces[piece_type]
+                for piece in board.pieces(piece_type, color=chess.BLACK):
+                    black_points += pieces[piece_type]
+        else:
+            for piece_type in list(pieces.keys()):
+                for piece in board.pieces(piece_type, color=chess.WHITE):
+                    white_points += pieces[piece_type] * (piece_positions[piece_type][chess.square_rank(piece)][chess.square_file(piece)] / 1.5 + 1)
+                for piece in board.pieces(piece_type, color=chess.BLACK):
+                    black_points += pieces[piece_type] * (piece_positions[piece_type][7-chess.square_rank(piece)][chess.square_file(piece)] / 1.5 + 1)
+        if board.has_kingside_castling_rights(chess.WHITE):
+            white_points += 1
+        if board.has_kingside_castling_rights(chess.BLACK):
+            black_points += 1
+            
+    if bot_level == 5:
+        for piece_type in list(pieces.keys()):
+            if board.ply() <= 10:
+                for piece in board.pieces(piece_type, color=chess.WHITE):
+                    white_points += pieces[piece_type] * (piece_positions[piece_type][chess.square_rank(piece)][chess.square_file(piece)] / 1.7 + 1 + opening[piece_type][chess.square_rank(piece)][chess.square_file(piece)] / 3)
+                for piece in board.pieces(piece_type, color=chess.BLACK):
+                    black_points += pieces[piece_type] * (piece_positions[piece_type][7-chess.square_rank(piece)][chess.square_file(piece)] / 1.7 + 1 + opening[piece_type][7-chess.square_rank(piece)][chess.square_file(piece)] / 3)
+            else:
+                if len(board.piece_map()) < 8:
+                    for piece in board.pieces(piece_type, color=chess.WHITE):
+                        white_points += pieces[piece_type]
+                    for piece in board.pieces(piece_type, color=chess.BLACK):
+                        black_points += pieces[piece_type]
+                else:
+                    for piece in board.pieces(piece_type, color=chess.WHITE):
+                        white_points += pieces[piece_type] * (piece_positions[piece_type][chess.square_rank(piece)][chess.square_file(piece)] / 1.7 + 1)
+                    for piece in board.pieces(piece_type, color=chess.BLACK):
+                      black_points += pieces[piece_type] * (piece_positions[piece_type][7-chess.square_rank(piece)][chess.square_file(piece)] / 1.7 + 1)
+        
+        if board.has_kingside_castling_rights(chess.WHITE):
+            white_points += 1.5
+        if board.has_kingside_castling_rights(chess.BLACK):
+            black_points += 1.5
+
+    if board.is_checkmate():
+        if board.turn == chess.BLACK:
+            white_points = 1000000000
+        if board.turn == chess.WHITE:
+            black_points = 1000000000
+    elif board.is_stalemate() or board.can_claim_threefold_repetition() or board.can_claim_fifty_moves() or board.is_insufficient_material():
+        white_points = 0
+        black_points = 0
+
+        
+    return white_points - black_points
+
+def minimax(board, depth=3, bot_level=4, alfa=float("-inf"), beta=float("inf")):
+    if depth > 0:
+        best_score = float("-inf") if board.turn == chess.WHITE else float("inf")
+        best_move = None
+        for move in board.legal_moves:
+            if best_move is None:
+                best_move = move
+            if board.is_game_over():
+                continue
+            board.push(move)
+            # if board.is_check():
+            #     depth += 1
+            if board.is_stalemate() or board.can_claim_threefold_repetition() or board.can_claim_fifty_moves() or board.is_insufficient_material():
+                score = 0
+            score, _ = minimax(board, depth-1, bot_level=bot_level, alfa=alfa, beta=beta)
+            # if board.is_check():
+            #     depth -= 1
+            # orginal_turn = board.turn
+            # board.turn = chess.WHITE
+            # score += board.legal_moves.count() / 30
+            # board.turn = chess.BLACK
+            # score -= board.legal_moves.count() / 30
+            # board.turn = orginal_turn
+            if board.is_capture(move):
+                test_board = board.copy()
+                test_board.pop()
+                captured_piece = test_board.piece_at(move.to_square)
+                test_board.push(move)
+                can_recapture = any(test_board.is_capture(reply) and reply.to_square == move.to_square for reply in test_board.legal_moves)
+                if can_recapture and captured_piece:
+                    captured_piece = captured_piece.piece_type
+                    if board.turn == chess.WHITE:
+                        score += pieces[captured_piece] / 20
+                    else:
+                        score -= pieces[captured_piece] / 20
+            if len(board.piece_map()) == 3:
+                king_length = abs(chess.square_file(board.king(chess.WHITE)) - chess.square_file(board.king(chess.BLACK))) + abs(chess.square_rank(board.king(chess.WHITE)) - chess.square_rank(board.king(chess.BLACK)))
+                other_piece = None
+                for piece in [chess.ROOK, chess.QUEEN, chess.PAWN]:
+                    try:
+                        other_piece = list(board.pieces(piece, color=chess.WHITE))[0]
+                    except:
+                        pass
+                    try:
+                        other_piece = list(board.pieces(piece, color=chess.BLACK))[0]
+                    except:
+                        pass
+                if other_piece is not None:
+                    other_piece = board.piece_at(other_piece)
+                    if other_piece.color == chess.WHITE:
+                        score -= king_length
+                    if other_piece.color == chess.BLACK:
+                        score += king_length
+                if board.is_check() and board.turn == chess.WHITE:
+                    score += 0
+                if board.is_check() and board.turn == chess.BLACK:
+                    score -= 0
+            board.pop()
+            score *= -1 # BAD MODE
+            if board.turn == chess.WHITE: # = black -> bad, = white -> good
+                if score > best_score:
+                    best_score = score
+                    best_move = move
+                alfa = max(alfa, best_score)
+                if alfa >= beta:
+                    break
+            else:
+                if score < best_score:
+                    best_score = score
+                    best_move = move
+                beta = min(beta, best_score)
+                if alfa >= beta:
+                    break
+        return best_score, best_move
+    else:
+        best_score = evaluate(board, bot_level=bot_level)
+        return best_score, None
+
+def best_move(board, bot_level):
+    best_score, best_move = minimax(board, depth=2, bot_level=bot_level)
+    print(best_score)
+    return best_move
