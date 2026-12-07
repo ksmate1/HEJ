@@ -1,0 +1,49 @@
+import chess
+import minimax
+import os
+import time
+
+bot_level = 5
+bot2_level = 5
+
+# board = chess.Board(
+#     #fen="3R1q1k/1R5P/1B6/8/4pp2/8/1P2PP2/4K3 b - - 0 1"
+# )
+board = chess.Board(#fen="3r4/6Q1/8/3k4/8/8/4K3/8 w - - 5 5"
+)
+board = chess.Board(#fen="5Q2/2KP1B2/6k1/B1RQ1P2/4rpb1/P1r3p1/2q5/4b3 w - - 0 0"
+                    )
+
+def play():
+    while not board.is_game_over():
+        os.system("cls")
+        print(board)
+        if board.turn == chess.WHITE:
+            move = minimax.best_move(board, bot_level=bot_level)
+            board.push(move)
+            # move = -1
+            # while True:
+            #     try:
+            #         move_string = input("Move > ")
+            #         if move_string == "-":
+            #             board.pop()
+            #             board.pop()
+            #             break
+            #         elif move_string == "*":
+            #             return
+            #         else:
+            #             move = chess.Move.from_uci(move_string)
+            #             if move in board.legal_moves:
+            #                 board.push(move)
+            #                 break
+            #             else:
+            #                 print("Try again!")
+            #     except:
+            #         break
+        else:
+            move = minimax.best_move(board, bot_level=bot2_level)
+            board.push(move)
+        time.sleep(0)
+play()
+#os.system("cls")
+print(board)
